@@ -44,6 +44,9 @@ h1,h2,.ct{color:#EEE1C6;font-family:'JetBrains Mono',monospace}
 .dlb{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 20px;border-radius:8px;background:#9B2335;color:#FFF4EC;font-weight:600;text-decoration:none}
 code{font-family:'JetBrains Mono',monospace;color:#EEE1C6}
 ol{margin:0;padding-left:22px}
+.cmd{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border:1px solid #3A352A;border-radius:8px;background:#1A1917}
+.cmd code{flex:1;overflow-x:auto;white-space:nowrap;font-size:15px}
+.cmd button{font:600 14px Inter,sans-serif;color:#FFF4EC;background:#9B2335;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
 @media (max-width:600px){h1{font-size:38px !important} .wrap{padding-left:20px;padding-right:20px}}
 </style>
 </head>
@@ -116,12 +119,15 @@ You are 23
 </div>
 <div class="card" style="margin-top:28px;background:#141414">
 <p class="ct">To run C programs, you need a compiler</p>
-<p>ChalkPin writes and runs your code with gcc (or clang). Without one, editing works but F5 cannot build.</p>
-<ul style="margin:12px 0 0;padding-left:22px">
-<li><b>Windows:</b> install <a href="https://www.msys2.org/" style="color:#E0566C">MSYS2</a>, open the <i>UCRT64</i> terminal and run <code>pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-clang-tools-extra</code>, then add <code>C:\msys64\ucrt64\bin</code> to your PATH.</li>
-<li><b>Ubuntu / Debian:</b> <code>sudo apt install build-essential clangd</code></li>
-</ul>
-<p style="margin-top:12px" class="muted">clangd is optional: it underlines mistakes as you type.</p>
+<p>ChalkPin builds and runs your code with gcc. Copy one command, paste it, press Enter. Without a compiler, editing works but F5 cannot build.</p>
+<p class="ct" style="margin-top:22px;font-size:16px">Windows: in PowerShell</p>
+<div class="cmd"><code id="cw">irm https://chalkpin.dev/install-gcc.ps1 | iex</code><button type="button" data-copy="cw">Copy</button></div>
+<p class="muted" style="font-size:14px;margin-top:8px">Installs MSYS2, gcc, g++ and clangd, and adds them to your PATH. Takes 5 to 15 minutes. <a href="install-gcc.ps1" style="color:#E0566C">See exactly what it does</a>.</p>
+<p class="ct" style="margin-top:22px;font-size:16px">Ubuntu / Debian: in a terminal</p>
+<div class="cmd"><code id="cu">sudo apt update &amp;&amp; sudo apt install -y build-essential clangd libglfw3 libfreetype6</code><button type="button" data-copy="cu">Copy</button></div>
+<p class="ct" style="margin-top:22px;font-size:16px">Fedora: in a terminal</p>
+<div class="cmd"><code id="cf">sudo dnf install -y gcc gcc-c++ clang-tools-extra glfw freetype</code><button type="button" data-copy="cf">Copy</button></div>
+<p style="margin-top:16px" class="muted">Then restart ChalkPin and press F5. clangd is what underlines mistakes as you type.</p>
 </div>
 <p class="muted" style="margin:24px 0 0;font-size:15px">Licence, third-party notices and SHA-256 checksums are inside each download and on the <a href="https://github.com/chalkpin/chalkpin.dev/releases" style="color:#E0566C">releases page</a>.</p>
 </div></section>
@@ -142,5 +148,6 @@ You are 23
 <span>Built in Africa, for machines everywhere.</span>
 <span style="margin-left:auto">© 2026 Nizawe Aime Sam Pray</span>
 </div></footer>
+<script>document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})})})</script>
 </body>
 </html>
